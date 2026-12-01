@@ -12,11 +12,11 @@ cover:
   kind: phones
   stage: "#D7DDEA"
   images:
-    - src: "/work/eyebright/eb-1.jpg"
+    - src: "/work/eyebright/start.jpg"
       alt: "Eyebright's start screen: try it with flowers, or use your own images"
-    - src: "/work/eyebright/eb-2.jpg"
-      alt: "Three flower classes loaded with 20 photos each"
-    - src: "/work/eyebright/eb-4.jpg"
+    - src: "/work/eyebright/classes-dark.jpg"
+      alt: "Three flower classes loaded with 20 photos each, in dark mode"
+    - src: "/work/eyebright/results.jpg"
       alt: "Test results with a confidence bar per class, and a Not sure card"
 links:
   - { label: "Live app", href: "https://eyebright.pages.dev/" }
@@ -42,10 +42,21 @@ You add example images to two or more classes. Each image goes through **MobileN
 <Gallery
   phones
   images={[
-    { src: "/work/eyebright/eb-1.jpg", alt: "Start", caption: "1. Start: a sample project, or your own images." },
-    { src: "/work/eyebright/eb-2.jpg", alt: "Classes", caption: "2. Add images: files, folders, a zip, or the camera." },
-    { src: "/work/eyebright/eb-3.jpg", alt: "Train", caption: "3. Train: one button, then accuracy on held-back images." },
-    { src: "/work/eyebright/eb-4.jpg", alt: "Test", caption: "4. Test: a confidence bar per class, or \"Not sure\"." },
+    { src: "/work/eyebright/start.jpg", alt: "Start", caption: "1. Start: a sample project, or your own images." },
+    { src: "/work/eyebright/classes.jpg", alt: "Classes", caption: "2. Add images: files, folders, a zip, or the camera." },
+    { src: "/work/eyebright/train.jpg", alt: "Train", caption: "3. Train: one button, then accuracy on held-back images." },
+    { src: "/work/eyebright/results.jpg", alt: "Test", caption: "4. Test: a confidence bar per class, or \"Not sure\"." },
+  ]}
+/>
+
+## Design
+
+The interface follows Apple's design guidelines: the system font, white rounded cards on a quiet grey background, capsule buttons with 44 px touch targets, red for anything destructive, and a translucent toolbar. The only colour comes from the classes, so each class's colour carries through its thumbnails, bars and results. It switches to dark mode with the device, and every text colour passes WCAG AA in both.
+
+<Gallery
+  images={[
+    { src: "/work/eyebright/desktop-light.jpg", alt: "Eyebright on desktop after training on the flower sample", caption: "On desktop: classes on the left, training and test results on the right." },
+    { src: "/work/eyebright/desktop-dark.jpg", alt: "Eyebright on desktop in dark mode", caption: "The same screen in dark mode." },
   ]}
 />
 
@@ -57,15 +68,9 @@ You add example images to two or more classes. Each image goes through **MobileN
 - **You keep the model.** Projects save in the browser, and the trained model exports as a TF.js zip with a copy-paste code snippet.
 - **Cut to ship.** Webcam capture was dropped from v1 to get the core journey solid first.
 
-<Gallery
-  images={[
-    { src: "/work/eyebright/desktop.jpg", alt: "Eyebright on desktop after training on the flower sample", caption: "On desktop: classes on the left, training and test results on the right." },
-  ]}
-/>
-
 ## Quality
 
-My day job is testing, so this got the treatment I'd want at work: unit tests that load the real model, Playwright end-to-end tests in Chromium, Firefox, WebKit and emulated phones, WCAG 2.2 AA accessibility checks, a strict Content Security Policy, and a bundle budget (the first download is 79 KB gzipped). CI runs all of it on every pull request, and smoke tests run against the live site.
+My day job is testing, so this got the treatment I'd want at work: unit tests that load the real model, Playwright end-to-end tests in Chromium, Firefox, WebKit and emulated phones, WCAG 2.2 AA accessibility checks, a strict Content Security Policy, and a bundle budget (the first download is 77 KB gzipped). CI runs all of it on every pull request, and smoke tests run against the live site.
 
 ## Results
 
