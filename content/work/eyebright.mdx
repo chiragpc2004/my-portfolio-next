@@ -1,0 +1,79 @@
+---
+title: "Eyebright"
+summary: "Train an image classifier in your browser in a couple of minutes. No code, no account, and your photos never leave your device."
+year: 2026
+role: "Solo: product, ML and engineering"
+type: "Build"
+featured: true
+order: 2
+context: "Started at Pinnacle Labs, rebuilt solo"
+tools: ["TensorFlow.js", "React", "Playwright", "Cloudflare Pages"]
+cover:
+  kind: phones
+  stage: "#D7DDEA"
+  images:
+    - src: "/work/eyebright/start.jpg"
+      alt: "Eyebright's start screen: try it with flowers, or use your own images"
+    - src: "/work/eyebright/classes-dark.jpg"
+      alt: "Three flower classes loaded with 20 photos each, in dark mode"
+    - src: "/work/eyebright/results.jpg"
+      alt: "Test results with a confidence bar per class, and a Not sure card"
+links:
+  - { label: "Live app", href: "https://eyebright.pages.dev/" }
+  - { label: "Code", href: "https://github.com/chiragpc2004/Teachable_Machine" }
+stats:
+  - { value: "86.8%", label: "held-out accuracy on real flower photos, up from 58.5%" }
+  - { value: "~1 s", label: "to train, entirely in the browser" }
+  - { value: "0", label: "images uploaded, ever" }
+---
+
+## The problem
+
+People learning or prototyping with ML want to see what "training a model" means, with their own images. The usual options need Python, an account, or uploading photos to someone else's server. That rules out classrooms and anything personal.
+
+## Where it started
+
+I first built this during my Pinnacle Labs internship in 2025: a FastAPI and scikit-learn backend that trained a Random Forest on raw pixels. It worked as a demo, but every visitor shared one global model, so it was unsafe to put online, and accuracy was poor. In 2026 I rebuilt it from scratch as a browser-only app and renamed it Eyebright, after a wildflower once used for eye remedies.
+
+## How it works
+
+You add example images to two or more classes. Each image goes through **MobileNet**, a small pretrained network running in the browser with TensorFlow.js, which turns it into 256 numbers. A tiny classifier trains on those numbers in about a second. This is transfer learning, so a few dozen images per class are enough.
+
+<Gallery
+  phones
+  images={[
+    { src: "/work/eyebright/start.jpg", alt: "Start", caption: "1. Start: a sample project, or your own images." },
+    { src: "/work/eyebright/classes.jpg", alt: "Classes", caption: "2. Add images: files, folders, a zip, or the camera." },
+    { src: "/work/eyebright/train.jpg", alt: "Train", caption: "3. Train: one button, then accuracy on held-back images." },
+    { src: "/work/eyebright/results.jpg", alt: "Test", caption: "4. Test: a confidence bar per class, or \"Not sure\"." },
+  ]}
+/>
+
+## Design
+
+The interface follows Apple's design guidelines: the system font, white rounded cards on a quiet grey background, capsule buttons with 44 px touch targets, red for anything destructive, and a translucent toolbar. The only colour comes from the classes, so each class's colour carries through its thumbnails, bars and results. It switches to dark mode with the device, and every text colour passes WCAG AA in both.
+
+<Gallery
+  images={[
+    { src: "/work/eyebright/desktop-light.jpg", alt: "Eyebright on desktop after training on the flower sample", caption: "On desktop: classes on the left, training and test results on the right." },
+    { src: "/work/eyebright/desktop-dark.jpg", alt: "Eyebright on desktop in dark mode", caption: "The same screen in dark mode." },
+  ]}
+/>
+
+## Product decisions
+
+- **Honest about confidence.** Below 60% the app says "Not sure" instead of guessing, and every result shows a bar for every class.
+- **Handles how people really store images.** Drag and drop, whole folders, or a zip with one folder per class. The old version broke on the most common zip layout.
+- **Teaches better data habits.** A checklist says what's missing and warns about small or unbalanced classes.
+- **You keep the model.** Projects save in the browser, and the trained model exports as a TF.js zip with a copy-paste code snippet.
+- **Cut to ship.** Webcam capture was dropped from v1 to get the core journey solid first.
+
+## Quality
+
+My day job is testing, so this got the treatment I'd want at work: unit tests that load the real model, Playwright end-to-end tests in Chromium, Firefox, WebKit and emulated phones, WCAG 2.2 AA accessibility checks, a strict Content Security Policy, and a bundle budget (the first download is 77 KB gzipped). CI runs all of it on every pull request, and smoke tests run against the live site.
+
+## Results
+
+On TensorFlow's public flower photos, trained on 30 images per class and scored on 50 it never saw, it reaches **86.8%** across three classes, against **58.5%** for the old raw-pixel approach, and 80.4% across five.
+
+<Note>Flowers are a deliberately hard test: cluttered photos, and roses and tulips look alike. Real-device checks on phones are still in progress.</Note>

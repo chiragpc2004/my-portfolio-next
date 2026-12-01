@@ -24,7 +24,7 @@ export const journey: JourneyEntry[] = [
     title: "AI Intern",
     org: "Pinnacle Labs",
     blurb:
-      "Built Teachable Machine, an image classifier that trains on the device, so nothing has to be uploaded.",
+      "Built the first version of Eyebright, an image classifier you train from your own photos. I later rebuilt it to run entirely in the browser.",
   },
   {
     when: "Jan 2026 – now",
